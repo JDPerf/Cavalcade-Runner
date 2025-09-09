@@ -12,6 +12,7 @@ AssertPathExists=/%I
 
 [Service]
 TimeoutStartSec=0
+RestartSec=60
 Restart=always
 WorkingDirectory=/%I
 User=www-data
