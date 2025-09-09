@@ -1,4 +1,4 @@
-# Typically, place in your /etc/systemd/system folder and sudo systemctl enable cavalcade.service
+# Typically, place in your /etc/systemd/system folder (or /usr/lib/systemd/system if using different user units)
 [Unit]
 Description=CavalcadeRunner
 
