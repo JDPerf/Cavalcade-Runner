@@ -20,6 +20,7 @@ RestartSec=60
 Restart=always
 WorkingDirectory=/%I
 User=www-data
+ExecStartPre=-/usr/local/bin/cavalcade-fail
 ExecStart=/etc/cavalcade/bin/cavalcade
 
 # When killing Cavalcade (eg system shutdown or service stop), send the

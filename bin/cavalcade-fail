@@ -1,0 +1,31 @@
+#!/bin/bash
+
+# cavalcade-fail script for https://github.com/JDPerf/Cavalcade-Runner
+# Mark running jobs as 'failed' so they'll be started again next interval (for if not cleanly shutdown)
+
+# may need to monitor for zombie workers separately because of this (if system not fully shutdown but signals ignored)
+# may need to delay (same as TimeoutStopSec in cavalcade@.service) if service only was restarted & timeout/etc. not working
+
+# if too out of sync with core WP cron after migration or old backup restoration then some hooks get too stuck
+# where this seems to work but doesn't
+#   need to figure out a better way but emptying _cavalcade_jobs (& _cavalcade_logs) rebuilds to current WP cron state
+#   altho excluding the Cavalcade tables from backup/restoration works too but all cron events would be lost in the gap
+
+# Get the WordPress database prefix
+prefix=$(wp db prefix | tr -d '\n')
+
+# Need to log or output it somewhere first!
+
+# Construct the SQL query with the dynamic prefix
+sql_query="UPDATE ${prefix}cavalcade_jobs SET status='failed' WHERE status='running'"
+
+# Execute the SQL query using wp db query with stdin input
+echo "$sql_query" | wp db query
+
+# Check the exit code of wp db query for success/failure
+if [ $? -eq 0 ]; then
+  echo "Request to change all running Cavalcade jobs to failed status was successful."
+else
+  echo "Trying to change all running Cavalcade jobs to failed status has failed."
+  exit 1 # Exit with a non-zero status to indicate failure
+fi
