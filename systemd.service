@@ -5,12 +5,13 @@
 # sudo systemctl start cavalcade@escaped-path-to-wp.service
 
 [Unit]
-Description=CavalcadeRunner
+Description=CavalcadeRunner for /%I
+AssertPathExists=/%I
 
 [Service]
 TimeoutStartSec=0
 Restart=always
-WorkingDirectory=/srv/www/webroot
+WorkingDirectory=/%I
 User=www-data
 ExecStart=/etc/cavalcade/bin/cavalcade
 
