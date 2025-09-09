@@ -10,6 +10,10 @@ After=mysqld.service
 BindsTo=mysqld.service
 AssertPathExists=/%I
 
+# Useful if ever stuck in restarting loop; better to be prevented elsewhere though
+StartLimitIntervalSec=600
+StartLimitBurst=1
+
 [Service]
 TimeoutStartSec=0
 RestartSec=60
