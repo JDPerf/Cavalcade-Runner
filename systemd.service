@@ -1,4 +1,9 @@
 # Typically, place in your /etc/systemd/system folder (or /usr/lib/systemd/system if using different user units)
+# Rename to cavalcade@.service for below examples:
+# (use systemd-escape --path /path/to/wp to determine escaped path)
+# sudo systemctl enable cavalcade@escaped-path-to-wp.service
+# sudo systemctl start cavalcade@escaped-path-to-wp.service
+
 [Unit]
 Description=CavalcadeRunner
 
